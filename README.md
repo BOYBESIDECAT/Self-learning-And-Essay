@@ -46,6 +46,48 @@ slug: cs-job-directions-by-business
 
 > 文章页会自动显示 frontmatter 的 `title`，正文开头不要再写重复的 `# 标题`，否则标题会重复出现。
 
+## 封面图
+
+每篇文稿都可以在**文稿所在文件夹**放一张封面图。构建时会自动识别并显示为首页、文章列表（含归档和标签页）的卡片缩略图，以及文章详情页标题、日期下方的大图；没有封面的文章保持原来的纯文字卡片和文章页，不会生成占位图。
+
+### 自动识别
+
+把图片命名为下列文件名之一，和 `.md` 文稿放在同一个文件夹即可，**不需要修改 frontmatter**：
+
+- `cover.jpg`、`cover.jpeg`、`cover.png`、`cover.webp`、`cover.avif`
+- `封面.jpg`、`封面.jpeg`、`封面.png`、`封面.webp`、`封面.avif`
+
+文件名和扩展名**都区分大小写，请全部使用小写**（Linux 上 `Cover.jpg`、`cover.JPG` 等不会被识别）。支持的格式为 JPG/JPEG、PNG、WebP 和 AVIF。
+
+同一文件夹里放了多个候选文件时，按以下顺序取第一个：
+
+1. `cover.jpg`
+2. `cover.jpeg`
+3. `cover.png`
+4. `cover.webp`
+5. `cover.avif`
+6. `封面.jpg`
+7. `封面.jpeg`
+8. `封面.png`
+9. `封面.webp`
+10. `封面.avif`
+
+建议每篇文稿只保留一张候选封面，避免混淆。
+
+### 用 frontmatter 显式指定
+
+也可以在 frontmatter 中填写可选的 `cover`（相对当前文稿的路径，例如 `./custom.png`），它的优先级高于同目录自动识别；可选的 `coverAlt` 用作封面图的 alt 文本，未填写或为空时使用文章 `title`：
+
+```yaml
+---
+title: 计算机就业方向
+cover: ./custom.png # 可选；相对当前文稿，优先于自动识别
+coverAlt: 计算机就业方向封面 # 可选；不填则使用 title
+---
+```
+
+封面在卡片中按 16:10、在文章详情页按 16:9 的比例裁切填充（`object-fit: cover`），建议使用主体居中的横版图片。构建时由 `astro:assets` 生成响应式 WebP 图片，路径会自动带上 `/Self-learning-And-Essay/` 子路径。
+
 站点的其他页面（如「关于」）位于 `src/content/pages/`；界面文案位于 `src/i18n/lang/zh-CN.ts`；站点名称、描述、作者、社交链接和功能开关位于 `astro-paper.config.ts`。
 
 ## 本地开发

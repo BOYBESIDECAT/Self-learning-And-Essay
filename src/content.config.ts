@@ -40,6 +40,13 @@ const posts = defineCollection({
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
+      /**
+       * 封面图。可用 frontmatter 显式指定（相对文稿的路径，如 ./custom.png），
+       * 也可以不填写，由同目录的 cover.* / 封面.* 自动识别，见 src/utils/getPostCover.ts。
+       */
+      cover: image().optional(),
+      /** 封面图的 alt 文本；未填写时回退到文章 title。 */
+      coverAlt: z.string().optional(),
       ogImage: image().or(z.string()).optional(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),

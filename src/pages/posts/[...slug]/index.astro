@@ -15,7 +15,9 @@ import BackButton from "./_components/BackButton.astro";
 import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
+import PostCover from "@/components/PostCover.astro";
 import PostEnd from "@/custom/PostEnd.astro";
+import { getPostCover } from "@/utils/getPostCover";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -74,6 +76,7 @@ const {
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
+const cover = getPostCover(post);
 
 let ogImageUrl: string | undefined;
 
@@ -125,6 +128,8 @@ const ogImage = ogImageUrl
       </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+
+    {cover && <PostCover {cover} variant="hero" class="mt-6" />}
 
     <div class="post-body mt-8">
       <PostToc headings={tocHeadings} />
