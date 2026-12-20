@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import type { PostCover as PostCoverInfo } from "@/utils/getPostCover";
+
+type Props = {
+  cover: PostCoverInfo;
+  /** card：文章卡片里的缩略图；hero：文章详情页的大图。 */
+  variant?: "card" | "hero";
+  class?: string;
+};
+
+const { cover, variant = "card", class: className } = Astro.props;
+const isHero = variant === "hero";
+
+const frameClass = isHero
+  ? "aspect-video rounded-xl"
+  : "aspect-[16/10] rounded-lg";
+
+const widths = isHero ? [480, 768, 1152, 1536] : [160, 320, 480];
+const sizes = isHero
+  ? "(min-width: 768px) 736px, calc(100vw - 2rem)"
+  : "(min-width: 640px) 160px, 112px";
+---
+
+<div
+  class:list={[
+    "bg-muted border-border w-full overflow-hidden border",
+    frameClass,
+    className,
+  ]}
+  data-cover-source={cover.source}
+>
+  <Image
+    src={cover.image}
+    alt={cover.alt}
+    widths={widths}
+    sizes={sizes}
+    priority={isHero}
+    quality={80}
+    class="h-full w-full object-cover"
+  />
+</div>
