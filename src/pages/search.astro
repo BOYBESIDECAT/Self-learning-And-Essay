@@ -77,6 +77,8 @@ const t = useTranslations(locale);
       const search = new PagefindUI({
         element: "#pagefind-search",
         bundlePath,
+        // 站点部署在子路径下，搜索结果链接也必须带上 base 前缀。
+        baseUrl: import.meta.env.BASE_URL.replace(/\/?$/, "/"),
         showImages: false,
         showSubResults: true,
         processTerm: function (term: string) {

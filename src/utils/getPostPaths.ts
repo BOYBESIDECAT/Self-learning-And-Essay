@@ -24,7 +24,7 @@ export function getPostSlug(id: string): string {
  * Returns a fully navigable URL for use in `<a href>` and RSS links.
  * Applies both locale routing and the configured Astro base via
  * `getRelativeLocaleUrl`.
- * e.g. `/Self-learning-Essay/posts/why-not-algorithm-contest/`
+ * e.g. `/Self-learning-And-Essay/posts/why-not-algorithm-contest/`
  */
 export function getPostUrl(
   id: string,

@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     // 完整部署地址（含 base 和末尾斜杠），保证 RSS、sitemap、robots 带上子路径。
-    url: "https://boybesidecat.github.io/Self-learning-Essay/",
+    url: "https://boybesidecat.github.io/Self-learning-And-Essay/",
     title: "秋寒竹的文稿专栏",
     description: "收录秋寒竹的已讲文稿、随笔与学习笔记。",
     author: "秋寒竹",

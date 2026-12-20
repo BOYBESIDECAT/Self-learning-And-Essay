@@ -19,7 +19,7 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
-  base: "/Self-learning-Essay/",
+  base: "/Self-learning-And-Essay/",
   integrations: [
     mdx(),
     sitemap({

@@ -2,7 +2,7 @@
 
 收录秋寒竹的已讲文稿、随笔与学习笔记的静态站点。
 
-- 站点地址：<https://boybesidecat.github.io/Self-learning-Essay/>
+- 站点地址：<https://boybesidecat.github.io/Self-learning-And-Essay/>
 - 个人主站：<https://boybesidecat.github.io/>
 - GitHub 仓库：<https://github.com/BOYBESIDECAT/Self-learning-And-Essay>
 
@@ -72,6 +72,6 @@ pnpm preview   # 预览 dist 构建结果
 - 安装 Node 24 与 pnpm 11.3.0，执行 `pnpm install --frozen-lockfile` 和 `pnpm build`；
 - 使用 `actions/upload-pages-artifact` 上传 `dist/`，再通过 `actions/deploy-pages` 部署到 GitHub Pages。
 
-仓库的 Pages 发布来源需要设置为 **GitHub Actions**。站点的 `base` 固定为 `/Self-learning-Essay/`，`astro-paper.config.ts` 中的 `site.url` 为包含该子路径的完整地址；如更改仓库名或部署路径，需要同时修改这两处。
+仓库的 Pages 发布来源需要设置为 **GitHub Actions**。站点的 `base` 固定为 `/Self-learning-And-Essay/`，`astro-paper.config.ts` 中的 `site.url` 为包含该子路径的完整地址；如更改仓库名或部署路径，需要同时修改这两处。
 
 动态 OG 图已关闭（中文字体在动态生成时显示为方块字），默认社交分享图使用 `public/default-og.jpg`，站点图标为 `public/favicon.svg` 与 `public/favicon.ico`。
